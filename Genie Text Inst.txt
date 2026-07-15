@@ -55,3 +55,5 @@ When classifying treatment activity status for payer-HCO or payer-HCP relationsh
 - Inactive (>365 days): > 365 days since last treatment
 
 
+### Treatment center = HCO granularity
+"Treatment centers" means HCOs. When asked about payer coverage, payer relationships, or payer distribution across treatment centers — or when the question uses "each treatment center" or "each HCO" — always return one row per HCO. Never collapse into a single summary row with min/max/avg unless the user explicitly asks for a summary. Include: hco_veeva_crm_id, hco_name, COUNT(DISTINCT payer_id) AS distinct_payers, COUNT(DISTINCT territory_name) AS territories_covered, SUM(patient_count) AS total_patients, SUM(claims_count) AS total_claims. Order by distinct_payers DESC, total_patients DESC.
