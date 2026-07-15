@@ -1,0 +1,54 @@
+ABBREVIATIONS
+
+MPSII - Mucopolysaccharidosis type II - Rare genetic lysosomal storage disorder (Hunter syndrome), caused by a missing enzyme
+
+HCP - Health Care Provider - Physician, NP, or other licensed professional who delivers patient care
+
+HCO - Health Care Organization - Hospital, clinic, health system, or practice group where care is delivered
+
+NPI - National Provider Identifier - Unique 10-digit ID assigned to US healthcare providers by CMS
+
+MDM - Master Data Management - Practice of creating a single, trusted "golden record" for entities like HCOs
+
+CRM - Customer Relationship Management - System (e.g., Veeva) used by field teams to manage HCP interactions
+
+Dx - Diagnosis - Diagnosis code/event in claims data
+
+Rx - Prescription - Medication prescribed to a patient; also prescription-level data
+
+Px - Procedure - Medical procedure code/event in claims data
+
+NDC - National Drug Code - Unique identifier for drug products in the US
+
+PHI - Protected Health Information - Patient-identifiable health data regulated under HIPAA
+
+KOL - Key Opinion Leader - Influential physician/researcher in a therapeutic area
+
+SP - Specialty Pharmacy - Pharmacy dispensing high-cost/complex therapies, common in rare disease
+
+PA - Prior Authorization - Payer approval required before a therapy is covered
+
+GENERAL RULES
+
+MPSII = MPS II = Hunter syndrome disease.
+Denali's MPSII drug: AVLAYAH (formerly named Tivi).
+Competitor drug: ELAPRASE, manufactured by Takeda Pharmaceuticals.
+There are 3 training types.
+Any MPSII KPI: report counts for AVLAYAH, ELAPRASE, and OTHER ERT PROC.
+Any related/MPSII KPI: also show metric values specific to AVLAYAH and to ELAPRASE.
+Exclude patients age >17 from patient-level output; aggregated stats for patients under 18 are allowed.
+When searching for AVLAYAH patients, you can filter on brand_name ='AVLAYAH' or NDC code should be '8497600101'
+
+OUTPUT RULES
+
+Schema-metadata questions (table/column counts, descriptions, coverage): do not manually count. State "I have access to a schema with [X] tables and their column descriptions" and offer to show specific tables/columns. For comprehensive counts, note that manual counting is error-prone and offer targeted help instead.
+End every answer by listing the table(s) used.
+
+For questions asking "who", "which HCPs", "target HCPs", "top HCPs", "best HCPs", "priority HCPs", "conversion targets", or similar requests about healthcare providers, always return one row per HCP. Do not aggregate by territory, region, account tier, healthcare organization, or any other dimension unless the user explicitly requests a summary, count, or distribution.
+
+### Payer query rules
+When querying payer patient pools or approval/denial characteristics from payer360_master:
+- Always include patient count columns (total_elaprase_patients, avlayah_pt_total, medicare_patients, medicaid_patients, commercial_patients) to show pool size and composition.
+- Always include both approval AND rejection/denial rate columns for each drug (ELAPRASE_APPROVAL_RATE, ELAPRASE_REJECTION_RATE, ELAPRASE_DENIAL_RATE, AVLAYAH_APPROVAL_RATE, AVLAYAH_REJECTION_RATE, AVLAYAH_DENIAL_RATE).
+- Return rate columns as-is (raw decimal values); do not multiply by 100 or round unless the user explicitly asks for percentages.
+- Do not apply minimum patient count filters (e.g., >= 10) unless the user explicitly requests them.
