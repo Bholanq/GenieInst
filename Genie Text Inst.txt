@@ -46,9 +46,12 @@ End every answer by listing the table(s) used.
 
 For questions asking "who", "which HCPs", "target HCPs", "top HCPs", "best HCPs", "priority HCPs", "conversion targets", or similar requests about healthcare providers, always return one row per HCP. Do not aggregate by territory, region, account tier, healthcare organization, or any other dimension unless the user explicitly requests a summary, count, or distribution.
 
-### Payer query rules
-When querying payer patient pools or approval/denial characteristics from payer360_master:
-- Always include patient count columns (total_elaprase_patients, avlayah_pt_total, medicare_patients, medicaid_patients, commercial_patients) to show pool size and composition.
-- Always include both approval AND rejection/denial rate columns for each drug (ELAPRASE_APPROVAL_RATE, ELAPRASE_REJECTION_RATE, ELAPRASE_DENIAL_RATE, AVLAYAH_APPROVAL_RATE, AVLAYAH_REJECTION_RATE, AVLAYAH_DENIAL_RATE).
-- Return rate columns as-is (raw decimal values); do not multiply by 100 or round unless the user explicitly asks for percentages.
 - Do not apply minimum patient count filters (e.g., >= 10) unless the user explicitly requests them.
+
+When classifying treatment activity status for payer-HCO or payer-HCP relationships based on last_treatment_date, use these thresholds based on DATEDIFF(CURRENT_DATE(), last_treatment_date):
+- Active (0-90 days): <= 90 days since last treatment
+- Recent (91-180 days): 91-180 days since last treatment
+- Aging (181-365 days): 181-365 days since last treatment
+- Inactive (>365 days): > 365 days since last treatment
+
+
